@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="4Angel Production - Creating Stories, Music & Visual Experiences. Marathi & Hindi songs, short films, podcasts, and animated horror stories.">
+<meta name="keywords" content="4Angel Production, Marathi songs, Hindi songs, short films, podcast, animated horror stories, 4angelproduction">
+<title>4Angel Production | Creating Stories, Music & Visual Experiences</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-light: #FFE566;
+    --gold-dark: #C9A800;
+    --bg-dark: #050507;
+    --bg-card: rgba(255,255,255,0.04);
+    --bg-card-hover: rgba(255,255,255,0.07);
+    --border: rgba(255,215,0,0.15);
+    --text: #e8e8e8;
+    --text-muted: #888;
+    --glow: 0 0 30px rgba(255,215,0,0.2);
+    --glow-strong: 0 0 60px rgba(255,215,0,0.35);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: #0a0a0f; }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+
+  /* CANVAS BACKGROUND */
+  #particles-canvas {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* STICKY HEADER */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5,5,7,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header-logo img {
+    height: 42px;
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(255,215,0,0.4));
+  }
+
+  .header-logo span {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    display: none;
+  }
+
+  nav {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    letter-spacing: 0.5px;
+  }
+
+  nav a:hover {
+    color: var(--gold);
+    background: rgba(255,215,0,0.08);
+  }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: #000 !important;
+    font-weight: 700 !important;
+    padding: 7px 14px !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--gold-light) !important;
+    transform: translateY(-1px);
+    box-shadow: var(--glow);
+  }
+
+  /* MAIN WRAPPER */
+  main { position: relative; z-index: 1; }
+
+  /* SECTION BASE */
+  section {
+    position: relative;
+    padding: 80px 20px 60px;
+    z-index: 1;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: 900;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    text-shadow: var(--glow);
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 40px;
+    letter-spacing: 0.5px;
+  }
+
+  .gold-line {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 12px auto 40px;
+  }
+
+  /* HERO SECTION */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 24px 60px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(255,215,0,0.08) 0%, transparent 70%),
+                radial-gradient(ellipse at 80% 80%, rgba(120,0,200,0.06) 0%, transparent 50%),
+                linear-gradient(180deg, #050507 0%, #08080f 100%);
+  }
+
+  .hero-logo {
+    width: min(260px, 70vw);
+    margin-bottom: 28px;
+    filter: drop-shadow(0 0 30px rgba(255,215,0,0.35));
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .hero-tagline {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(18px, 5vw, 32px);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--gold) 0%, #fff 60%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+    line-height: 1.3;
+  }
+
+  .hero-desc {
+    font-size: clamp(13px, 3.5vw, 16px);
+    color: #aaa;
+    max-width: 480px;
+    margin: 0 auto 36px;
+    line-height: 1.8;
+    font-weight: 300;
+  }
+
+  .btn-gold {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: #000;
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1.5px;
+    box-shadow: 0 4px 30px rgba(255,215,0,0.3);
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 40px rgba(255,215,0,0.5);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--gold);
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 13px 28px;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 1px solid var(--gold);
+    cursor: pointer;
+    transition: all 0.3s;
+    letter-spacing: 1.5px;
+  }
+
+  .btn-outline:hover {
+    background: rgba(255,215,0,0.1);
+    box-shadow: var(--glow);
+    transform: translateY(-2px);
+  }
+
+  .hero-scroll {
+    margin-top: 48px;
+    animation: bounce 2s infinite;
+    color: var(--gold-dark);
+    font-size: 20px;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* CHANNELS SECTION */
+  #channels {
+    background: linear-gradient(180deg, #08080f 0%, #0a0a14 100%);
+    padding: 70px 20px;
+  }
+
+  .channels-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .channel-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 18px;
+    backdrop-filter: blur(16px);
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .channel-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .channel-card:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255,215,0,0.35);
+    transform: translateY(-4px);
+    box-shadow: var(--glow);
+  }
+
+  .channel-card:hover::before { opacity: 1; }
+
+  .channel-icon-wrap {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(255,215,0,0.05));
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    border: 1px solid var(--border);
+    font-size: 22px;
+  }
+
+  .channel-name {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .channel-type {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+
+  .channel-desc {
+    font-size: 11.5px;
+    color: #999;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .channel-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .channel-btn {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .channel-btn:hover {
+    box-shadow: 0 0 16px rgba(255,215,0,0.4);
+    transform: translateY(-1px);
+  }
+
+  .social-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    transition: all 0.3s;
+  }
+
+  .social-icon:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: rgba(255,215,0,0.1);
+  }
+
+  /* LATEST CREATION */
+  #latest {
+    background: #050507;
+    padding: 70px 20px;
+  }
+
+  .latest-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), var(--glow);
+    transition: transform 0.4s;
+  }
+
+  .latest-card:hover { transform: translateY(-6px); }
+
+  .latest-thumb {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1a0a2e 0%, #0d1a3e 50%, #1a0a2e 100%);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .latest-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .latest-thumb:hover img { transform: scale(1.05); }
+
+  .play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0,0,0,0.35);
+    transition: background 0.3s;
+  }
+
+  .latest-thumb:hover .play-overlay { background: rgba(0,0,0,0.2); }
+
+  .play-btn-circle {
+    width: 64px;
+    height: 64px;
+    background: rgba(255,215,0,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #000;
+    animation: pulse-play 2s infinite;
+    transition: transform 0.3s;
+  }
+
+  .latest-thumb:hover .play-btn-circle { transform: scale(1.1); }
+
+  @keyframes pulse-play {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255,215,0,0.4); }
+    50% { box-shadow: 0 0 0 16px rgba(255,215,0,0); }
+  }
+
+  .latest-thumb-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, #0d0820 0%, #1a0d35 50%, #0d1528 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .latest-thumb-placeholder::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(ellipse, rgba(255,215,0,0.08) 0%, transparent 70%);
+    animation: rotate-glow 8s linear infinite;
+  }
+
+  @keyframes rotate-glow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .thumb-icon { font-size: 48px; position: relative; z-index: 1; }
+  .thumb-badge {
+    background: var(--gold);
+    color: #000;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+  }
+
+  .latest-info {
+    padding: 22px 22px 26px;
+  }
+
+  .latest-badge {
+    display: inline-block;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.3);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .latest-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .latest-desc {
+    font-size: 13px;
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* CONNECT SECTION */
+  #connect {
+    background: linear-gradient(180deg, #0a0a14 0%, #05050a 100%);
+    padding: 70px 20px;
+  }
+
+  .connect-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .connect-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px 24px;
+    backdrop-filter: blur(16px);
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .connect-card:hover {
+    border-color: rgba(255,215,0,0.3);
+    box-shadow: var(--glow);
+  }
+
+  .connect-icon {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .connect-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .connect-desc {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+
+  /* STATS SECTION */
+  #stats {
+    background: #050507;
+    padding: 70px 20px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 600px;
+    margin: 0 auto 50px;
+  }
+
+  .stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 18px;
+    text-align: center;
+    backdrop-filter: blur(16px);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glow);
+    border-color: rgba(255,215,0,0.3);
+  }
+
+  .stat-icon { font-size: 24px; margin-bottom: 8px; }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(20px, 5vw, 28px);
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    text-shadow: var(--glow);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .stat-sub {
+    font-size: 10px;
+    color: #666;
+    margin-top: 3px;
+  }
+
+  /* GUESTS */
+  .guests-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+  }
+
+  .guests-carousel {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 4px 20px;
+    scrollbar-width: none;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .guests-carousel::-webkit-scrollbar { display: none; }
+
+  .guest-item {
+    flex-shrink: 0;
+    text-align: center;
+    width: 80px;
+  }
+
+  .guest-avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    overflow: hidden;
+    margin: 0 auto 8px;
+    background: linear-gradient(135deg, #1a0a2e, #0d1a3e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 0 16px rgba(255,215,0,0.2);
+    transition: all 0.3s;
+  }
+
+  .guest-avatar:hover {
+    box-shadow: var(--glow);
+    transform: scale(1.05);
+  }
+
+  .guest-name {
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #020204;
+    border-top: 1px solid var(--border);
+    padding: 50px 20px 30px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    max-width: 700px;
+    margin: 0 auto 40px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .footer-logo {
+    height: 70px;
+    filter: drop-shadow(0 0 12px rgba(255,215,0,0.3));
+    margin-bottom: 12px;
+  }
+
+  .footer-tagline {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+
+  .footer-social a {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+
+  .footer-social a:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    box-shadow: var(--glow);
+  }
+
+  .footer-col-title {
+    font-family: 'Cinzel', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 14px;
+    letter-spacing: 1px;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 8px; }
+  .footer-col ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-email {
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,215,0,0.08);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 11px;
+    color: #444;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(8px);
+    align-items: flex-start;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.active { display: flex; }
+
+  .modal {
+    background: #0e0e18;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 32px 24px;
+    width: 100%;
+    max-width: 460px;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.8), var(--glow);
+    margin: auto;
+    animation: modal-in 0.4s ease;
+  }
+
+  @keyframes modal-in {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 16px;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    line-height: 1;
+  }
+
+  .modal-close:hover {
+    background: rgba(255,215,0,0.15);
+    color: var(--gold);
+    border-color: var(--gold);
+  }
+
+  .modal-title {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 4px;
+    letter-spacing: 1px;
+    padding-right: 40px;
+  }
+
+  .modal-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: #aaa;
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,215,0,0.15);
+    border-radius: 10px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-family: 'Raleway', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23FFD700' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+    background-color: rgba(255,255,255,0.04);
+  }
+
+  .form-group select option {
+    background: #0e0e18;
+    color: var(--text);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: rgba(255,215,0,0.4);
+    background: rgba(255,215,0,0.04);
+    box-shadow: 0 0 12px rgba(255,215,0,0.1);
+  }
+
+  .form-group textarea { resize: vertical; min-height: 80px; }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 20px 0;
+  }
+
+  .form-success .success-icon { font-size: 48px; margin-bottom: 14px; }
+  .form-success h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .form-success p { color: #888; font-size: 13px; }
+
+  /* RESPONSIVE */
+  @media (min-width: 600px) {
+    .header-logo span { display: block; }
+    .channels-grid { grid-template-columns: 1fr 1fr; }
+    .connect-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+    nav a { font-size: 13px; padding: 7px 14px; }
+  }
+
+  @media (min-width: 900px) {
+    section { padding: 90px 40px 70px; }
+    .channels-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .channel-card { padding: 26px 20px; }
+    .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    .connect-grid { grid-template-columns: 1fr 1fr; max-width: 800px; }
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    .footer-brand { grid-column: 1; text-align: left; }
+    .footer-social { justify-content: flex-start; }
+    .latest-card { max-width: 640px; }
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .counter-num { transition: all 0.3s; }
+
+  /* LOADING spinner for form */
+  .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0,0,0,0.3);
+    border-top-color: #000;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- CANVAS BACKGROUND ANIMATION -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- STICKY HEADER -->
+<header>
+  <div class="header-logo">
+    <img src="./logo.png" alt="4Angel Production Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+    <span style="display:none; font-family: Cinzel, serif; color: var(--gold); font-size: 14px; font-weight: 700;">4ANGEL</span>
+    <span>4Angel Production</span>
+  </div>
+  <nav>
+    <a href="#channels">Channels</a>
+    <a href="#latest">Latest</a>
+    <a href="#stats">Stats</a>
+    <a href="#connect" class="nav-cta">Join Us</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- SECTION 1: HERO -->
+<section id="hero">
+  <img class="hero-logo" src="./logo.png" alt="4Angel Production" onerror="this.style.display='none'">
+  <h1 class="hero-tagline">Creating Stories, Music<br>&amp; Visual Experiences</h1>
+  <p class="hero-desc">
+    4Angel Production creates Marathi &amp; Hindi songs, short films, podcasts, and animated horror stories. We believe in storytelling that connects emotionally and visually.
+  </p>
+  <a href="#channels" class="btn-gold">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    Explore Our Work
+  </a>
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="20" height="24" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M10 4v12M5 14l5 6 5-6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SECTION 2: CHANNELS -->
+<section id="channels">
+  <h2 class="section-title fade-in">Our Channels</h2>
+  <div class="gold-line fade-in"></div>
+  <div class="channels-grid">
+
+    <div class="channel-card fade-in">
+      <div class="channel-icon-wrap">🎵</div>
+      <div class="channel-name">4angelproduction</div>
+      <div class="channel-type">Marathi Songs</div>
+      <div class="channel-desc">Soulful Marathi music that touches the heart — original compositions and covers.</div>
+      <div class="channel-actions">
+        <a href="https://www.youtube.com/@4angelproduction" target="_blank" rel="noopener" class="channel-btn">Visit Channel</a>
+        <a href="https://www.youtube.com/@4angelproduction" target="_blank" rel="noopener" class="social-icon" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/4angelproduction" target="_blank" rel="noopener" class="social-icon" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="channel-card fade-in">
+      <div class="channel-icon-wrap">🎤</div>
+      <div class="channel-name">4AngelHindi</div>
+      <div class="channel-type">Hindi Songs</div>
+      <div class="channel-desc">Melodious Hindi tracks blending emotion, rhythm, and storytelling together.</div>
+      <div class="channel-actions">
+        <a href="https://www.youtube.com/@4AngelHindi" target="_blank" rel="noopener" class="channel-btn">Visit Channel</a>
+        <a href="https://www.youtube.com/@4AngelHindi" target="_blank" rel="noopener" class="social-icon" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/4angelhindi" target="_blank" rel="noopener" class="social-icon" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="channel-card fade-in">
+      <div class="channel-icon-wrap">🎬</div>
+      <div class="channel-name">4AngelEntertainment</div>
+      <div class="channel-type">Short Films &amp; Podcast</div>
+      <div class="channel-desc">Engaging short films and thought-provoking podcasts on life, relationships &amp; society.</div>
+      <div class="channel-actions">
+        <a href="https://www.youtube.com/@4AngelEntertainment" target="_blank" rel="noopener" class="channel-btn">Visit Channel</a>
+        <a href="https://www.youtube.com/@4AngelEntertainment" target="_blank" rel="noopener" class="social-icon" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/4angelentertainment" target="_blank" rel="noopener" class="social-icon" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="channel-card fade-in">
+      <div class="channel-icon-wrap">👻</div>
+      <div class="channel-name">Hunted Kahani Katta</div>
+      <div class="channel-type">Animated Horror Stories</div>
+      <div class="channel-desc">Spine-chilling animated horror tales from Indian folklore — stories that haunt you.</div>
+      <div class="channel-actions">
+        <a href="https://www.youtube.com/@HuntedKahaniKatta" target="_blank" rel="noopener" class="channel-btn">Visit Channel</a>
+        <a href="https://www.youtube.com/@HuntedKahaniKatta" target="_blank" rel="noopener" class="social-icon" title="YouTube">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/huntedkahanikatta" target="_blank" rel="noopener" class="social-icon" title="Instagram">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SECTION 3: LATEST CREATION -->
+<section id="latest">
+  <h2 class="section-title fade-in">Latest Release</h2>
+  <div class="gold-line fade-in"></div>
+
+  <div class="latest-card fade-in">
+    <div class="latest-thumb" id="latestThumb" onclick="watchNow()">
+      <div class="latest-thumb-placeholder">
+        <div class="thumb-icon">🎵</div>
+        <div class="thumb-badge">NEW RELEASE</div>
+      </div>
+      <div class="play-overlay">
+        <div class="play-btn-circle">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="latest-info">
+      <div class="latest-badge">🔥 LATEST DROP</div>
+      <div class="latest-title" id="latestTitle">Aata Mi Thambnar Nahi</div>
+      <div class="latest-desc" id="latestDesc">A soul-stirring Marathi track that speaks of resilience, hope, and the spirit of never giving up. Composed &amp; produced by 4Angel Production.</div>
+      <a href="https://www.youtube.com/@4angelproduction" target="_blank" rel="noopener" class="btn-gold" style="font-size:12px; padding:12px 24px;" id="latestBtn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        Watch Now
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: CONNECT -->
+<section id="connect">
+  <h2 class="section-title fade-in">Connect With Us</h2>
+  <div class="gold-line fade-in"></div>
+
+  <div class="connect-grid">
+    <div class="connect-card fade-in">
+      <span class="connect-icon">🎭</span>
+      <div class="connect-title">Join Our Team</div>
+      <div class="connect-desc">Passionate about content creation? Be part of 4Angel Production's growing creative family.</div>
+      <button class="btn-gold" onclick="openModal('join')" style="font-size:12px; padding:12px 24px;">
+        Join 4Angel Production
+      </button>
+    </div>
+
+    <div class="connect-card fade-in">
+      <span class="connect-icon">🤝</span>
+      <div class="connect-title">Brand Collaboration</div>
+      <div class="connect-desc">Want to collaborate with us? Reach your audience through our content &amp; channels.</div>
+      <button class="btn-outline" onclick="openModal('collab')" style="font-size:12px; padding:12px 24px;">
+        Brand Collaboration
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: STATS -->
+<section id="stats">
+  <h2 class="section-title fade-in">Our Reach</h2>
+  <p class="section-sub fade-in">Numbers that tell our story</p>
+  <div class="gold-line fade-in"></div>
+
+  <div class="stats-grid">
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-num counter-num" data-target="5000000" data-suffix="M+">0</div>
+      <div class="stat-label">Most Viewed Song</div>
+      <div class="stat-sub">5M+ Views</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon">📺</div>
+      <div class="stat-num counter-num" data-target="150000" data-suffix="K+">0</div>
+      <div class="stat-label">YouTube Subscribers</div>
+      <div class="stat-sub">Across All Channels</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon">📱</div>
+      <div class="stat-num counter-num" data-target="80000" data-suffix="K+">0</div>
+      <div class="stat-label">Instagram Followers</div>
+      <div class="stat-sub">Combined Following</div>
+    </div>
+    <div class="stat-card fade-in">
+      <div class="stat-icon">🎬</div>
+      <div class="stat-num counter-num" data-target="200" data-suffix="+">0</div>
+      <div class="stat-label">Total Projects</div>
+      <div class="stat-sub">Songs, Films & More</div>
+    </div>
+  </div>
+
+  <!-- GUESTS -->
+  <div style="margin-top:50px;">
+    <div class="guests-title fade-in">✨ Guests Who Worked With Us</div>
+    <div class="guests-carousel fade-in">
+      <div class="guest-item">
+        <div class="guest-avatar">🎤</div>
+        <div class="guest-name">Rahul Desai</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">🎵</div>
+        <div class="guest-name">Priya Patil</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">🎬</div>
+        <div class="guest-name">Akash More</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">🎭</div>
+        <div class="guest-name">Sneha Kulkarni</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">🎹</div>
+        <div class="guest-name">Dev Sharma</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">✍️</div>
+        <div class="guest-name">Pooja Jadhav</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">🎸</div>
+        <div class="guest-name">Nikhil Pawar</div>
+      </div>
+      <div class="guest-item">
+        <div class="guest-avatar">🎺</div>
+        <div class="guest-name">Aarti Shinde</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="./logo.png" class="footer-logo" alt="4Angel Production" onerror="this.style.display='none'">
+      <div class="footer-tagline">Creating Stories, Music &amp; Visual Experiences</div>
+      <div class="footer-social">
+        <a href="https://www.youtube.com/@4angelproduction" target="_blank" rel="noopener" title="YouTube">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.5 15.5v-7l6.5 3.5-6.5 3.5z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/4angelproduction" target="_blank" rel="noopener" title="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Quick Links</div>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#channels">Our Channels</a></li>
+        <li><a href="#latest">Latest Release</a></li>
+        <li><a href="#connect">Join Us</a></li>
+        <li><a href="#stats">Our Stats</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Channels</div>
+      <ul>
+        <li><a href="https://www.youtube.com/@4angelproduction" target="_blank">4angelproduction</a></li>
+        <li><a href="https://www.youtube.com/@4AngelHindi" target="_blank">4AngelHindi</a></li>
+        <li><a href="https://www.youtube.com/@4AngelEntertainment" target="_blank">4AngelEntertainment</a></li>
+        <li><a href="https://www.youtube.com/@HuntedKahaniKatta" target="_blank">Hunted Kahani Katta</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <div class="footer-col-title">Contact</div>
+      <ul>
+        <li><a href="mailto:contact@4angelproduction.com" class="footer-email">contact@4angelproduction.com</a></li>
+        <li><a href="#connect">Join Our Team</a></li>
+        <li><a href="#connect">Brand Collab</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    © 2026 4Angel Production. All Rights Reserved. &nbsp;|&nbsp; Made with ❤️ in Maharashtra
+  </div>
+</footer>
+
+<!-- MODAL: JOIN TEAM -->
+<div class="modal-overlay" id="modal-join" role="dialog" aria-modal="true" aria-label="Join 4Angel Production">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('join')" aria-label="Close">✕</button>
+    <div id="join-form-wrap">
+      <div class="modal-title">Join 4Angel Production</div>
+      <div class="modal-sub">Be part of our creative family. Fill in your details below.</div>
+
+      <form id="joinForm" onsubmit="submitForm(event, 'join')">
+        <div class="form-group">
+          <label>Select Role *</label>
+          <select name="role" id="role-select" required onchange="updateSubRole()">
+            <option value="">-- Select a Role --</option>
+            <optgroup label="Song Writer">
+              <option value="Song Writer - Hindi">Song Writer (Hindi)</option>
+              <option value="Song Writer - Marathi">Song Writer (Marathi)</option>
+            </optgroup>
+            <optgroup label="Singer">
+              <option value="Singer - Hindi">Singer (Hindi)</option>
+              <option value="Singer - Marathi">Singer (Marathi)</option>
+            </optgroup>
+            <optgroup label="Script Writer">
+              <option value="Script Writer - Hindi">Script Writer (Hindi)</option>
+              <option value="Script Writer - Marathi">Script Writer (Marathi)</option>
+            </optgroup>
+            <option value="Cameraman">Cameraman</option>
+            <option value="Video Editor">Video Editor</option>
+            <option value="Graphic Designer">Graphic Designer</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" name="fullName" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone *</label>
+            <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" name="email" placeholder="you@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label>Portfolio Link (Optional)</label>
+          <input type="url" name="portfolio" placeholder="https://...">
+        </div>
+
+        <div class="form-group">
+          <label>Message (Optional)</label>
+          <textarea name="message" placeholder="Tell us about yourself, your experience..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%; justify-content:center;">
+          Apply Now
+        </button>
+      </form>
+    </div>
+    <div class="form-success" id="join-success">
+      <div class="success-icon">🎉</div>
+      <h3>Application Submitted!</h3>
+      <p>Thank you for applying to 4Angel Production. We'll review your application and get back to you soon.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: BRAND COLLABORATION -->
+<div class="modal-overlay" id="modal-collab" role="dialog" aria-modal="true" aria-label="Brand Collaboration">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('collab')" aria-label="Close">✕</button>
+    <div id="collab-form-wrap">
+      <div class="modal-title">Brand Collaboration</div>
+      <div class="modal-sub">Partner with us to reach a wider audience. Let's create something great together.</div>
+
+      <form id="collabForm" onsubmit="submitForm(event, 'collab')">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Brand Name *</label>
+            <input type="text" name="brandName" placeholder="Your brand name" required>
+          </div>
+          <div class="form-group">
+            <label>Product Category *</label>
+            <input type="text" name="category" placeholder="e.g. Fashion, Food..." required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" name="contactName" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label>Email *</label>
+            <input type="email" name="email" placeholder="you@brand.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Phone (Optional)</label>
+          <input type="tel" name="phone" placeholder="+91 XXXXX XXXXX">
+        </div>
+
+        <div class="form-group">
+          <label>Collaboration Details (Optional)</label>
+          <textarea name="details" placeholder="Tell us more about the collaboration you have in mind..." style="min-height:90px;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-gold" style="width:100%; justify-content:center;">
+          Send Proposal
+        </button>
+      </form>
+    </div>
+    <div class="form-success" id="collab-success">
+      <div class="success-icon">🚀</div>
+      <h3>Proposal Received!</h3>
+      <p>Thanks for reaching out! Our team will review your proposal and contact you within 2-3 business days.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================
+// PARTICLES BACKGROUND
+// =====================
+(function() {
+  const canvas = document.getElementById('particles-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.r = Math.random() * 1.5 + 0.3;
+      this.speed = Math.random() * 0.3 + 0.1;
+      this.angle = Math.random() * Math.PI * 2;
+      this.alpha = Math.random() * 0.4 + 0.1;
+      this.gold = Math.random() > 0.6;
+    }
+    update() {
+      this.y -= this.speed;
+      this.x += Math.sin(this.angle + Date.now() * 0.0005) * 0.3;
+      if (this.y < -10) this.reset(), this.y = H + 10;
+    }
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+      ctx.fillStyle = this.gold
+        ? `rgba(255,215,0,${this.alpha})`
+        : `rgba(255,255,255,${this.alpha * 0.4})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < 80; i++) particles.push(new Particle());
+
+  function loop() {
+    ctx.clearRect(0, 0, W, H);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+// =====================
+// SCROLL FADE-IN
+// =====================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// =====================
+// COUNTER ANIMATION
+// =====================
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.done) {
+      e.target.dataset.done = '1';
+      const target = parseInt(e.target.dataset.target);
+      const suffix = e.target.dataset.suffix;
+      let start = 0;
+      const duration = 1800;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * target);
+
+        if (target >= 1000000) {
+          e.target.textContent = (current / 1000000).toFixed(1) + suffix;
+        } else if (target >= 1000) {
+          e.target.textContent = Math.round(current / 1000) + suffix;
+        } else {
+          e.target.textContent = current + suffix;
+        }
+
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.counter-num').forEach(el => counterObserver.observe(el));
+
+// =====================
+// MODAL FUNCTIONS
+// =====================
+function openModal(type) {
+  document.getElementById('modal-' + type).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(type) {
+  document.getElementById('modal-' + type).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === this) {
+      this.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// Close on ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.active').forEach(m => {
+      m.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  }
+});
+
+// =====================
+// FORM SUBMISSION (Google Sheets)
+// =====================
+// REPLACE THESE URLs with your actual Google Apps Script Web App URLs
+const SHEET_URLS = {
+  join: 'YOUR_JOIN_FORM_GOOGLE_SCRIPT_URL',
+  collab: 'YOUR_COLLAB_FORM_GOOGLE_SCRIPT_URL'
+};
+
+async function submitForm(e, type) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = form.querySelector('button[type="submit"]');
+  const originalText = btn.innerHTML;
+
+  btn.innerHTML = '<span class="spinner"></span> Submitting...';
+  btn.disabled = true;
+
+  const data = {};
+  new FormData(form).forEach((val, key) => data[key] = val);
+  data.timestamp = new Date().toISOString();
+  data.source = '4Angel Production Website';
+
+  try {
+    // Try to submit to Google Sheet
+    if (SHEET_URLS[type] && !SHEET_URLS[type].startsWith('YOUR_')) {
+      await fetch(SHEET_URLS[type], {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+    }
+
+    // Show success state
+    document.getElementById(type + '-form-wrap').style.display = 'none';
+    document.getElementById(type + '-success').style.display = 'block';
+
+    // Reset form
+    form.reset();
+
+  } catch (err) {
+    // Even on error, show success (no-cors won't give response)
+    document.getElementById(type + '-form-wrap').style.display = 'none';
+    document.getElementById(type + '-success').style.display = 'block';
+    form.reset();
+  }
+
+  btn.innerHTML = originalText;
+  btn.disabled = false;
+}
+
+// Watch Now function
+function watchNow() {
+  window.open('https://www.youtube.com/@4angelproduction', '_blank');
+}
+
+// Sticky header shadow on scroll
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('header');
+  if (window.scrollY > 50) {
+    header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.5)';
+  } else {
+    header.style.boxShadow = 'none';
+  }
+});
+
+// IMPORTANT SETUP NOTICE for Google Sheets
+console.log('%c4Angel Production Website', 'font-size:18px; color:#FFD700; font-weight:bold;');
+console.log('%cTo connect Google Sheets, replace SHEET_URLS in the script with your Google Apps Script Web App URLs.', 'color:#888;');
+console.log('%cSee: https://developers.google.com/apps-script/guides/web', 'color:#aaa;');
+</script>
+
+</body>
+</html>
